@@ -883,6 +883,21 @@ class MainWindow(QWidget):
         super().closeEvent(event)
 
 
+def _set_macos_app_name(name):
+    """Show `name` instead of "Python" in the macOS menu bar and Dock (unbundled script).
+
+    Uses PyObjC, which Bleak already depends on for CoreBluetooth on macOS.
+    Must run before QApplication is created.
+    """
+    try:
+        from Foundation import NSBundle
+        info = NSBundle.mainBundle().infoDictionary()
+        if info is not None:
+            info["CFBundleName"] = name
+    except Exception:  # noqa: BLE001  (cosmetic only)
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--address", help="charger Bluetooth address (default: remembered, or auto-discover)")
@@ -893,9 +908,13 @@ def main():
     # SolixBLE logs noisy (harmless) decrypt warnings for this model; hide unless debugging.
     logging.basicConfig(level=logging.DEBUG if args.debug else logging.CRITICAL)
 
+    if sys.platform == "darwin":
+        _set_macos_app_name("Anker Prime Charger")
     app = QApplication(sys.argv)
     app.setApplicationName("anker-qt")
     app.setDesktopFileName("anker-qt")
+    # Application-wide icon: also replaces the Python rocket in the macOS Dock
+    app.setWindowIcon(QIcon.fromTheme("battery-full-charging", QIcon(str(ICON_PATH))))
     settings = QSettings("anker-qt", "anker-qt")
     if args.rescan:
         settings.remove("address")

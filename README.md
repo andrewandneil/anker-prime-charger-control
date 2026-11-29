@@ -1,7 +1,7 @@
 # anker-prime-charger-control
 
-Monitor and control the **Anker Prime Charger 160W (A2687)** over Bluetooth LE from Linux
-(macOS and Windows should work but are untested): live readings per port, port on/off and
+Monitor and control the **Anker Prime Charger 160W (A2687)** over Bluetooth LE from Linux and
+macOS (Windows should work but is untested): live readings per port, port on/off and
 auto-off timers, charging mode (AI / Standard / Custom), per-port charging protocols, cable
 detection, a live graph and CSV logging. No phone app needed.
 
@@ -9,7 +9,16 @@ Built on [SolixBLE](https://github.com/flip-dots/SolixBLE). The extra commands a
 fields were worked out from Bluetooth captures of the official Anker app.
 This project is not affiliated with or endorsed by Anker.
 
-<p align="center"><img src="assets/anker-qt.png" alt="The Qt window on Linux (KDE Plasma, dark theme): total power, charging mode selector, three port cards with readings, cable type, auto-off and on/off buttons, and a live power graph" width="560"></p>
+<table align="center">
+  <tr>
+    <td align="center"><img src="assets/anker-qt.png" alt="The Qt window on Linux (KDE Plasma, dark theme): total power, charging mode selector, three port cards with readings, cable type, auto-off and on/off buttons, and a live power graph" width="420"></td>
+    <td align="center"><img src="assets/anker-qt-macos.png" alt="The same window on macOS (dark mode), connected with live readings and graph" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center">Linux (KDE Plasma)</td>
+    <td align="center">macOS</td>
+  </tr>
+</table>
 
 ## Features
 
@@ -30,11 +39,10 @@ This project is not affiliated with or endorsed by Anker.
 | Platform | Status |
 |---|---|
 | Linux (BlueZ) | Tested on Fedora (KDE Plasma) |
-| macOS | Untested. Bleak, SolixBLE and PySide6 all support it |
+| macOS | Tested: connects, live readings and graph |
 | Windows 10/11 | Untested. Bleak, SolixBLE and PySide6 all support it |
 
-All three need Python 3.11+ and a Bluetooth LE adapter. Reports from macOS and Windows
-are welcome.
+All three need Python 3.11+ and a Bluetooth LE adapter. Reports from Windows are welcome.
 
 ## Install
 
