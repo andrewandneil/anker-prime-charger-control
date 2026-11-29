@@ -1,9 +1,9 @@
 # anker-prime-charger-control
 
-Monitor and control the **Anker Prime Charger 160W (A2687)** from Linux over Bluetooth LE:
-live readings per port, port on/off and auto-off timers, charging mode (AI / Standard /
-Custom), per-port charging protocols, cable detection, a live graph and CSV logging.
-No phone app needed.
+Monitor and control the **Anker Prime Charger 160W (A2687)** over Bluetooth LE from Linux
+(macOS and Windows should work but are untested): live readings per port, port on/off and
+auto-off timers, charging mode (AI / Standard / Custom), per-port charging protocols, cable
+detection, a live graph and CSV logging. No phone app needed.
 
 Built on [SolixBLE](https://github.com/flip-dots/SolixBLE). The extra commands and status
 fields were worked out from Bluetooth captures of the official Anker app.
@@ -23,11 +23,22 @@ This project is not affiliated with or endorsed by Anker.
 - **Charging protocols:** UFCS, SCP, PD 12V and the three PPS ranges per port, with the
   app's "at most three of PD 12V + PPS" rule
 - **Live graph** of power, current or voltage over 1 minute to 1 hour
-- **CSV logging**, one file per port per day, in `~/.local/share/anker-qt/logs/`
+- **CSV logging**, one file per port per day
+
+## Platforms
+
+| Platform | Status |
+|---|---|
+| Linux (BlueZ) | Tested on Fedora (KDE Plasma) |
+| macOS | Untested. Bleak, SolixBLE and PySide6 all support it |
+| Windows 10/11 | Untested. Bleak, SolixBLE and PySide6 all support it |
+
+All three need Python 3.11+ and a Bluetooth LE adapter. Reports from macOS and Windows
+are welcome.
 
 ## Install
 
-Needs Python 3.11+, BlueZ, and PySide6 with QtCharts.
+### Linux
 
 ```sh
 git clone https://github.com/andrewandneil/anker-prime-charger-control.git
@@ -44,6 +55,38 @@ To add it to your app menu, put a launcher script called `anker-qt` on your `PAT
 runs `.venv/bin/python anker_qt.py`, and copy `anker-qt.desktop` to
 `~/.local/share/applications/`.
 
+### macOS
+
+Use Python 3.11+ from [python.org](https://www.python.org/downloads/) or Homebrew
+(`brew install python`), then:
+
+```sh
+git clone https://github.com/andrewandneil/anker-prime-charger-control.git
+cd anker-prime-charger-control
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt PySide6
+.venv/bin/python anker_qt.py
+```
+
+The first time, macOS asks whether the app running Python (for example Terminal) may use
+Bluetooth. Allow it. If you missed the prompt, turn it on in **System Settings → Privacy &
+Security → Bluetooth**. Until then, the charger won't be found.
+
+### Windows
+
+Install Python 3.11+ from [python.org](https://www.python.org/downloads/), then in
+PowerShell:
+
+```powershell
+git clone https://github.com/andrewandneil/anker-prime-charger-control.git
+cd anker-prime-charger-control
+py -m venv .venv
+.venv\Scripts\pip install -r requirements.txt PySide6
+.venv\Scripts\python anker_qt.py
+```
+
+Bluetooth must be turned on in Windows settings. The charger doesn't need to be paired.
+
 ## Usage
 
 ```sh
@@ -54,7 +97,12 @@ runs `.venv/bin/python anker_qt.py`, and copy `anker-qt.desktop` to
 ```
 
 The first run picks the strongest nearby device advertising Anker Prime's Bluetooth
-service and remembers it.
+service and remembers it. On macOS, Bluetooth devices are identified by a per-computer
+UUID instead of a MAC address, so `--address` takes that UUID.
+
+CSV logs go to `~/.local/share/anker-qt/logs` on Linux,
+`~/Library/Application Support/anker-qt/logs` on macOS and
+`%LOCALAPPDATA%\anker-qt\logs` on Windows. **Open log folder** in the app opens it.
 
 Things to know:
 

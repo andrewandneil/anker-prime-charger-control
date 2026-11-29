@@ -22,7 +22,8 @@ from SolixBLE.devices.prime_charger_160w import PrimeCharger160w
 from SolixBLE.states import PortStatus
 
 from PySide6.QtCharts import QChart, QChartView, QDateTimeAxis, QLineSeries, QValueAxis
-from PySide6.QtCore import QDateTime, QObject, QPointF, QSettings, QTimer, QUrl, Qt, Signal
+from PySide6.QtCore import (QDateTime, QObject, QPointF, QSettings, QStandardPaths, QTimer, QUrl,
+                            Qt, Signal)
 from PySide6.QtGui import QColor, QDesktopServices, QFont, QIcon, QPainter, QPen
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDialog, QGridLayout, QGroupBox, QHBoxLayout, QLabel,
@@ -67,7 +68,9 @@ PROTOCOLS = [("UFCS", 0x02), ("SCP", 0x01), ("PD 12V", 0x04),
 PD_PPS_BITS = 0x04 | 0x08 | 0x10 | 0x20     # at most 3 of these per port (app rule)
 DEFAULT_PROTOCOL_MASK = 0x3B                # everything except PD 12V (factory default)
 
-LOG_DIR = Path.home() / ".local/share/anker-qt/logs"
+# ~/.local/share on Linux, ~/Library/Application Support on macOS, %LOCALAPPDATA% on Windows
+LOG_DIR = Path(QStandardPaths.writableLocation(QStandardPaths.GenericDataLocation)) / "anker-qt" / "logs"
+ICON_PATH = Path(__file__).resolve().parent / "assets" / "icon.png"
 LOG_HEADER = ["timestamp", "status", "voltage_v", "current_a", "power_w"]
 HISTORY_SECS = 3600     # how much graph history is kept in memory
 GRAPH_WINDOWS = [("1 min", 60), ("5 min", 300), ("15 min", 900), ("1 hour", 3600)]
@@ -138,7 +141,9 @@ class Backend(QObject):
                 self.state.emit("Scanning…")
                 ble = await find_charger(self.address, timeout=SCAN_TIMEOUT)
                 if ble is None:
-                    self.state.emit("Charger not found — retrying")
+                    hint = (" (check System Settings → Privacy & Security → Bluetooth)"
+                            if sys.platform == "darwin" else "")
+                    self.state.emit(f"Charger not found — retrying{hint}")
                     await asyncio.sleep(RETRY_DELAY)
                     continue
                 if self.address is None:
@@ -785,8 +790,8 @@ class MainWindow(QWidget):
         self.backend = backend
         self.last_ts = None
         self.setWindowTitle("Anker Prime Charger")
-        self.setWindowIcon(QIcon.fromTheme("battery-full-charging",
-                                           QIcon.fromTheme("battery")))
+        # Desktop icon theme where there is one (Linux), else the bundled icon (macOS/Windows)
+        self.setWindowIcon(QIcon.fromTheme("battery-full-charging", QIcon(str(ICON_PATH))))
 
         title = QFont()
         title.setPointSize(int(title.pointSize() * 1.4))
