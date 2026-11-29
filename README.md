@@ -1,7 +1,7 @@
 # anker-prime-charger-control
 
-Monitor and control the **Anker Prime Charger 160W (A2687)** over Bluetooth LE from Linux and
-macOS (Windows should work but is untested): live readings per port, port on/off and
+Monitor and control the **Anker Prime Charger 160W (A2687)** over Bluetooth LE from Linux,
+macOS and Windows: live readings per port, port on/off and
 auto-off timers, charging mode (AI / Standard / Custom), per-port charging protocols, cable
 detection, a live graph and CSV logging. No phone app needed.
 
@@ -11,12 +11,14 @@ This project is not affiliated with or endorsed by Anker.
 
 <table align="center">
   <tr>
-    <td align="center"><img src="assets/anker-qt.png" alt="The Qt window on Linux (KDE Plasma, dark theme): total power, charging mode selector, three port cards with readings, cable type, auto-off and on/off buttons, and a live power graph" width="420"></td>
-    <td align="center"><img src="assets/anker-qt-macos.png" alt="The same window on macOS (dark mode), connected with live readings and graph" width="420"></td>
+    <td align="center"><img src="assets/anker-qt.png" alt="The Qt window on Linux (KDE Plasma, dark theme): total power, charging mode selector, three port cards with readings, cable type, auto-off and on/off buttons, and a live power graph" width="290"></td>
+    <td align="center"><img src="assets/anker-qt-macos.png" alt="The same window on macOS (dark mode), connected with live readings and graph" width="290"></td>
+    <td align="center"><img src="assets/anker-qt-windows.png" alt="The same window on Windows 11 (dark mode), connected with live readings and graph" width="290"></td>
   </tr>
   <tr>
     <td align="center">Linux (KDE Plasma)</td>
     <td align="center">macOS</td>
+    <td align="center">Windows 11</td>
   </tr>
 </table>
 
@@ -40,9 +42,9 @@ This project is not affiliated with or endorsed by Anker.
 |---|---|
 | Linux (BlueZ) | Tested on Fedora (KDE Plasma) |
 | macOS | Tested: connects, live readings and graph |
-| Windows 10/11 | Untested. Bleak, SolixBLE and PySide6 all support it |
+| Windows 11 | Tested: connects, live readings and graph |
 
-All three need Python 3.11+ and a Bluetooth LE adapter. Reports from Windows are welcome.
+All three need Python 3.11+ and a Bluetooth LE adapter.
 
 ## Install
 
