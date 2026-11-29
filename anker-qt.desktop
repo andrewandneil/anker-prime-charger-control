@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Anker Prime Charger
+GenericName=Charger Monitor
+Comment=Live port readings, charging mode and port control for the Anker Prime Charger 160W
+Exec=anker-qt
+Icon=battery-full-charging
+Categories=Utility;
+Keywords=anker;charger;usb;power;bluetooth;
+StartupWMClass=anker-qt

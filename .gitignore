@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+# Bluetooth captures and bug reports contain personal data (account IDs, images)
+captures/
+*.zip
+btsnoop*.log
+# Raw telemetry snapshots from a specific charger
+field_snapshots.json
