@@ -9,7 +9,7 @@ Built on [SolixBLE](https://github.com/flip-dots/SolixBLE). The extra commands a
 fields were worked out from Bluetooth captures of the official Anker app.
 This project is not affiliated with or endorsed by Anker.
 
-<p align="center"><img src="assets/anker-qt.png" alt="The Qt window: total power, charging mode selector, three port cards with readings, cable type, auto-off and on/off buttons, and a live power graph" width="560"></p>
+<p align="center"><img src="assets/anker-qt.png" alt="The Qt window on Linux (KDE Plasma, dark theme): total power, charging mode selector, three port cards with readings, cable type, auto-off and on/off buttons, and a live power graph" width="560"></p>
 
 ## Features
 
